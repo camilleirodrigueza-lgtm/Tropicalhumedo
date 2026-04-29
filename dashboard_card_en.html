@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carbon PA Card — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --verde:#7DE8A8;--verde-oscuro:#3FA870;--verde-profundo:#1A3A2A;
+  --violeta:#4A2F8A;--violeta-claro:#C4B8E8;--violeta-suave:#F0EDFF;
+  --fondo:#F5F4F0;--texto:#1a1a1a;--texto-suave:#666;--borde:#E0DDD8;
+  --amber:#FAEEDA;--amber-dark:#854F0B;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--fondo);color:var(--texto);padding:0;min-height:100vh}
+.header{background:var(--verde-profundo);padding:20px 24px 16px;display:flex;align-items:center;justify-content:space-between}
+.header-logo{font-family:'Playfair Display',serif;font-size:15px;color:var(--verde);letter-spacing:0.02em}
+.header-sub{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px}
+.header-pill{font-size:10px;background:rgba(125,232,168,0.15);color:var(--verde);border:0.5px solid rgba(125,232,168,0.3);padding:4px 10px;border-radius:20px;letter-spacing:0.05em}
+.card-wrap{background:var(--verde-profundo);padding:24px 24px 32px;display:flex;flex-direction:column;align-items:center}
+.tarjeta{width:100%;max-width:340px;height:200px;border-radius:16px;background:linear-gradient(135deg,#1A3A2A 0%,#0D2B1E 100%);padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:0.5px solid rgba(125,232,168,0.2)}
+.tarjeta::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;border:0.5px solid rgba(125,232,168,0.06);top:-80px;right:-60px}
+.tarjeta::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;border:0.5px solid rgba(125,232,168,0.06);bottom:-60px;left:-40px}
+.t-brand-sup{font-size:8px;letter-spacing:0.12em;color:rgba(255,255,255,0.4);text-transform:uppercase;display:block;margin-bottom:2px}
+.t-brand-name{font-size:14px;font-weight:500;color:var(--verde);letter-spacing:0.02em;display:block}
+.t-icon{width:30px;height:30px;border-radius:50%;border:0.5px solid rgba(125,232,168,0.25);display:flex;align-items:center;justify-content:center}
+.t-reg{font-size:8px;letter-spacing:0.1em;color:rgba(255,255,255,0.3);text-transform:uppercase;display:block;margin-bottom:3px}
+.t-num{font-size:14px;font-weight:400;color:rgba(255,255,255,0.85);letter-spacing:0.14em;display:block}
+.t-holder-lbl{font-size:7px;letter-spacing:0.1em;color:rgba(255,255,255,0.3);text-transform:uppercase;display:block;margin-bottom:2px}
+.t-holder-name{font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);display:block}
+.t-exp{font-size:10px;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;text-align:right}
+.t-mc{display:flex}
+.t-mc span{width:18px;height:18px;border-radius:50%}
+.saldo-banner{margin-top:20px;width:100%;max-width:340px;background:rgba(255,255,255,0.04);border:0.5px solid rgba(125,232,168,0.15);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.saldo-num{font-family:'Playfair Display',serif;font-size:28px;color:var(--amber)}
+.saldo-text{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.5}
+.saldo-text strong{color:rgba(255,255,255,0.8);display:block;margin-bottom:2px}
+.seccion{padding:28px 24px;border-bottom:0.5px solid var(--borde)}
+.seccion:last-child{border-bottom:none}
+.sec-label{font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--verde-oscuro);font-weight:500;margin-bottom:6px}
+.sec-titulo{font-family:'Playfair Display',serif;font-size:22px;color:var(--violeta);margin-bottom:10px;line-height:1.2}
+.sec-intro{font-size:13px;color:var(--texto-suave);line-height:1.7;margin-bottom:20px}
+.formas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.forma{border:0.5px solid var(--borde);border-radius:12px;padding:14px;background:#fff;cursor:pointer;transition:all 0.2s;position:relative}
+.forma:hover{border-color:var(--violeta);background:var(--violeta-suave)}
+.forma.activa{border-color:var(--violeta);background:var(--violeta-suave);border-width:1.5px}
+.forma-nombre{font-size:12px;font-weight:500;color:var(--violeta);margin-bottom:4px}
+.forma-def{font-size:11px;color:var(--texto-suave);line-height:1.5;margin-bottom:8px}
+.forma-imp{font-size:10px;display:inline-block;padding:3px 8px;border-radius:20px;background:var(--fondo);color:var(--texto-suave)}
+.forma.activa .forma-imp{background:rgba(74,47,138,0.1);color:var(--violeta)}
+.forma-check{position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:50%;border:0.5px solid var(--borde);background:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent}
+.forma.activa .forma-check{background:var(--violeta);border-color:var(--violeta);color:#fff}
+.nota-especulativa{font-size:11px;color:var(--amber-dark);background:var(--amber);border:0.5px solid rgba(133,79,11,0.3);border-radius:8px;padding:10px 12px;margin-bottom:16px;line-height:1.6}
+.sim-box{background:#fff;border:0.5px solid var(--borde);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.sim-head{background:var(--violeta);padding:12px 16px;font-size:11px;font-weight:500;color:var(--violeta-claro);letter-spacing:0.05em}
+.sim-body{padding:16px}
+.slider-row{margin-bottom:14px}
+.slider-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.slider-lbl{font-size:12px;color:var(--texto-suave)}
+.slider-val{font-size:13px;font-weight:500;color:var(--violeta)}
+.slider-nota{font-size:10px;color:var(--texto-suave);margin-top:4px;line-height:1.4;font-style:italic}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--borde);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--violeta);cursor:pointer}
+.res-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.res-card{border:0.5px solid var(--borde);border-radius:10px;padding:12px 10px;background:#fff;text-align:center;transition:all 0.2s}
+.res-nombre{font-size:9px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:4px}
+.res-monto{font-family:'Playfair Display',serif;font-size:16px;color:var(--violeta);margin-bottom:2px}
+.res-sub{font-size:9px;color:var(--texto-suave)}
+.res-nota{font-size:11px;color:var(--texto-suave);line-height:1.6;padding:10px 12px;background:var(--fondo);border-radius:8px;border-left:2px solid var(--violeta)}
+.brecha{border:0.5px solid var(--borde);border-radius:12px;padding:16px;background:#fff;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start}
+.brecha-num{width:28px;height:28px;border-radius:50%;background:var(--fondo);border:0.5px solid var(--borde);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--texto-suave);flex-shrink:0}
+.brecha-titulo{font-size:13px;font-weight:500;color:var(--texto);margin-bottom:4px}
+.brecha-desc{font-size:12px;color:var(--texto-suave);line-height:1.6;margin-bottom:6px}
+.brecha-estado{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--amber);color:var(--amber-dark);border:0.5px solid var(--amber-dark)}
+.nota-final{margin:0 24px 32px;padding:14px 16px;background:var(--amber);border-radius:12px;border:0.5px solid var(--amber-dark);font-size:12px;color:var(--amber-dark);line-height:1.6}
+.fuente{font-size:10px;color:#aaa;margin-top:8px;font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-logo">Bosque Tropical Húmedo</div>
+    <div class="header-sub">National Carbon Market · Panama</div>
+  </div>
+  <div class="header-pill">Carbon PA Card</div>
+</div>
+
+<div class="card-wrap">
+  <div class="tarjeta">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <span class="t-brand-sup">National Carbon Market</span>
+        <span class="t-brand-name">MNCP · Panama</span>
+      </div>
+      <div class="t-icon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L3 7h2.5v5.5h3V7H11L7 1.5z" fill="#7DE8A8" opacity=".8"/></svg>
+      </div>
+    </div>
+    <div>
+      <span class="t-reg">Reg. PA-2024-0847</span>
+      <span class="t-num">4821 •••• •••• 3947</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <span class="t-holder-lbl">Cardholder</span>
+        <span class="t-holder-name">Juan Batista</span>
+      </div>
+      <div>
+        <span class="t-exp">Expires 12/28</span>
+        <div class="t-mc">
+          <span style="background:#FAEEDA;opacity:.7"></span>
+          <span style="background:#EAF3DE;opacity:.7;margin-left:-6px"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="saldo-banner">
+    <div class="saldo-num">$0.00</div>
+    <div class="saldo-text">
+      <strong>Active — awaiting first payment</strong>
+      The market has existed by decree since 2021, but four critical definitions remain unresolved before any money can reach this card.
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="seccion">
+  <div class="sec-label">Section 1</div>
+  <div class="sec-titulo">How much is your credit worth?</div>
+  <div class="sec-intro">A carbon credit can take different legal forms. That decision is not yours to make — it belongs to the Ministry of Environment and the Ministry of Economy and Finance. But it determines how much tax you pay and how much you keep. Select a form to see what it means for you.</div>
+
+  <div class="formas-grid">
+    <div class="forma" onclick="selForma(this,'commodity')" id="f-commodity">
+      <div class="forma-check">✓</div>
+      <div class="forma-nombre">Commodity / raw material</div>
+      <div class="forma-def">Your credit is treated as a raw material bought and sold at the Panamanian Carbon Exchange (BPC) — the government platform where carbon credits are traded. Similar to how coffee or corn is sold on a commodity exchange.</div>
+      <span class="forma-imp">Est. tax ~25%*</span>
+    </div>
+    <div class="forma" onclick="selForma(this,'intangible')" id="f-intangible">
+      <div class="forma-check">✓</div>
+      <div class="forma-nombre">Intangible property</div>
+      <div class="forma-def">Your credit is an asset you cannot touch but that has real value — like the copyright to a song or a brand name. It exists, it is worth money, and you own it.</div>
+      <span class="forma-imp">Est. tax ~10%*</span>
+    </div>
+    <div class="forma" onclick="selForma(this,'financiero')" id="f-financiero">
+      <div class="forma-check">✓</div>
+      <div class="forma-nombre">Financial instrument</div>
+      <div class="forma-def">Your credit works like a financial document with a set value — similar to a government bond or a company share. It can be bought, sold, or used as collateral to obtain a bank loan.</div>
+      <span class="forma-imp">Est. tax ~17%*</span>
+    </div>
+    <div class="forma" onclick="selForma(this,'contractual')" id="f-contractual">
+      <div class="forma-check">✓</div>
+      <div class="forma-nombre">Contractual right</div>
+      <div class="forma-def">Your credit exists within a contract signed between you, the buyer, and the State. The right to receive payment comes from the contract itself, not from a separate document or object.</div>
+      <span class="forma-imp">Tax: yet to be defined*</span>
+    </div>
+  </div>
+
+  <div class="nota-especulativa">
+    * Tax percentages are speculative estimates based on how similar assets are currently taxed in Panama under the Fiscal Code (personal income tax: 15% up to B/.50,000 and 25% on the excess). No law currently defines what tax applies to carbon credits. Source: DGI / MEF Panama.
+  </div>
+
+  <div class="sim-box">
+    <div class="sim-head">Simulator — how much would you keep?</div>
+    <div class="sim-body">
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-lbl">Forest area</span>
+          <span class="slider-val" id="v-ha">50 ha</span>
+        </div>
+        <input type="range" min="5" max="500" step="5" value="50" oninput="calcular()" id="sl-ha">
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-lbl">Price per tonne</span>
+          <span class="slider-val" id="v-precio">$8 / tonne</span>
+        </div>
+        <input type="range" min="3" max="30" step="1" value="8" oninput="calcular()" id="sl-precio">
+        <div class="slider-nota">Prices vary by project type, certifier, and buyer. On the international voluntary market in 2024, forest projects traded between $3 and $50 per tonne. No official price exists yet for Panama.</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-lbl">Estimated forest absorption</span>
+          <span class="slider-val" id="v-abs">180 t/ha/yr</span>
+        </div>
+        <input type="range" min="50" max="300" step="10" value="180" oninput="calcular()" id="sl-abs">
+        <div class="slider-nota">Absorption depends on forest type, age, and condition. A mature tropical forest can absorb between 100 and 300 tonnes per hectare per year.</div>
+      </div>
+
+      <div class="slider-row" style="background:var(--amber);border-radius:8px;padding:10px 12px;border:0.5px solid rgba(133,79,11,0.3)">
+        <div class="slider-top">
+          <span class="slider-lbl" style="color:var(--amber-dark)">FONACC contribution</span>
+          <span class="slider-val" style="color:var(--amber-dark)" id="v-fonacc">? %</span>
+        </div>
+        <div class="slider-nota" style="color:var(--amber-dark)">Executive Decree No. 135 establishes that part of carbon market revenues will go to the FONACC — Panama's National Climate Adaptation Fund, which finances projects to protect the country from climate impacts such as coastal erosion, water management, and reforestation. The exact percentage has not yet been defined. Move the slider to explore how it would affect your estimated income.</div>
+        <input type="range" min="0" max="30" step="1" value="0" oninput="calcular()" id="sl-fonacc" style="margin-top:8px">
+      </div>
+
+      <div class="res-grid" id="res-grid">
+        <div class="res-card" id="r-commodity">
+          <div class="res-nombre">Commodity</div>
+          <div class="res-monto" id="m-commodity">$0</div>
+          <div class="res-sub">est. net income / yr</div>
+        </div>
+        <div class="res-card" id="r-intangible">
+          <div class="res-nombre">Intangible prop.</div>
+          <div class="res-monto" id="m-intangible">$0</div>
+          <div class="res-sub">est. net income / yr</div>
+        </div>
+        <div class="res-card" id="r-financiero">
+          <div class="res-nombre">Fin. instrument</div>
+          <div class="res-monto" id="m-financiero">$0</div>
+          <div class="res-sub">est. net income / yr</div>
+        </div>
+      </div>
+
+      <div class="res-nota" id="res-nota">Select a legal form above to see how it affects your estimated income.</div>
+      <div class="fuente">Speculative simulation. Values are estimates based on Panamanian income tax rates and international certification costs (~8% of gross income). These do not represent official figures.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="seccion">
+  <div class="sec-label">Section 2</div>
+  <div class="sec-titulo">How does the money reach you?</div>
+  <div class="sec-intro">Before the first deposit appears on this card, four definitions must be resolved. Today, none of them exist.</div>
+
+  <div class="brecha">
+    <div class="brecha-num">1</div>
+    <div>
+      <div class="brecha-titulo">Who owns the carbon?</div>
+      <div class="brecha-desc">In March 2024, Panama's Attorney General confirmed that the carbon captured by forests is State heritage. Without a law allowing landowners to access that heritage, there is nothing to sell.</div>
+      <span class="brecha-estado">Pending — DIFOR / MiAMBIENTE</span>
+    </div>
+  </div>
+
+  <div class="brecha">
+    <div class="brecha-num">2</div>
+    <div>
+      <div class="brecha-titulo">What legal form does the credit take?</div>
+      <div class="brecha-desc">As shown above, the legal classification of the credit determines which taxes apply. Without that definition, no bank can process a payment and no buyer can sign a contract.</div>
+      <span class="brecha-estado">Pending — MEF + MiAMBIENTE</span>
+    </div>
+  </div>
+
+  <div class="brecha">
+    <div class="brecha-num">3</div>
+    <div>
+      <div class="brecha-titulo">Where are credits sold and how does payment arrive?</div>
+      <div class="brecha-desc">The Panamanian Carbon Exchange (BPC) has existed by decree since 2021 but has not begun operations. No formal mechanism exists to transfer income directly to a forest owner.</div>
+      <span class="brecha-estado">Pending — BPC</span>
+    </div>
+  </div>
+
+  <div class="brecha">
+    <div class="brecha-num">4</div>
+    <div>
+      <div class="brecha-titulo">How much of what you earn goes to the State?</div>
+      <div class="brecha-desc">Executive Decree No. 135 of 2021 establishes that a share of carbon market revenues will go to the <strong>FONACC</strong> — Panama's National Climate Adaptation Fund. This is a government fund that finances projects to help the country cope with climate change impacts, such as coastal protection, water management, and reforestation. The idea is that those who earn money by conserving forests also contribute to protecting the country from climate impacts. But the exact percentage has not yet been defined.</div>
+      <span class="brecha-estado">Pending — percentage undefined · Executive Decree No. 135, 2021</span>
+    </div>
+  </div>
+</div>
+
+<div class="nota-final">
+  These four definitions are classified as <strong>high priority</strong> in Panama's National Carbon Market Roadmap (MiAMBIENTE / CiACA, February 2025). Until they are resolved, the balance on this card will remain $0.00.
+</div>
+
+<script>
+let formaActiva = null;
+
+function selForma(el, forma) {
+  document.querySelectorAll('.forma').forEach(f => f.classList.remove('activa'));
+  el.classList.add('activa');
+  formaActiva = forma;
+  calcular();
+}
+
+function fmt(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+function calcular() {
+  const ha = parseInt(document.getElementById('sl-ha').value);
+  const precio = parseInt(document.getElementById('sl-precio').value);
+  const abs = parseInt(document.getElementById('sl-abs').value);
+  const fonacc = parseInt(document.getElementById('sl-fonacc').value);
+
+  document.getElementById('v-ha').textContent = ha + ' ha';
+  document.getElementById('v-precio').textContent = '$' + precio + ' / tonne';
+  document.getElementById('v-abs').textContent = abs + ' t/ha/yr';
+  document.getElementById('v-fonacc').textContent = fonacc === 0 ? '? % (undefined)' : fonacc + '%';
+
+  const bruto = ha * precio * abs;
+  const certCosto = bruto * 0.08;
+  const base = bruto - certCosto;
+  const fonaccDesc = base * (fonacc / 100);
+
+  const resultados = {
+    commodity: Math.round((base - fonaccDesc) * (1 - 0.25)),
+    intangible: Math.round((base - fonaccDesc) * (1 - 0.10)),
+    financiero: Math.round((base - fonaccDesc) * (1 - 0.17)),
+  };
+
+  document.getElementById('m-commodity').textContent = fmt(resultados.commodity);
+  document.getElementById('m-intangible').textContent = fmt(resultados.intangible);
+  document.getElementById('m-financiero').textContent = fmt(resultados.financiero);
+
+  const diff = Math.max(...Object.values(resultados)) - Math.min(...Object.values(resultados));
+  let nota = '';
+  const nombres = {commodity:'commodity / raw material', intangible:'intangible property', financiero:'financial instrument', contractual:'contractual right'};
+
+  if (formaActiva) {
+    if (formaActiva === 'contractual') {
+      nota = `With the <strong>${nombres[formaActiva]}</strong> form, the applicable tax is not yet defined — the simulator cannot calculate your income. The difference between the other three options reaches <strong>${fmt(diff)} per year</strong> for your forest, without changing anything on your land.`;
+    } else {
+      nota = `With the <strong>${nombres[formaActiva]}</strong> form, your estimated income would be <strong>${fmt(resultados[formaActiva])} per year</strong>. The difference between the three calculated options reaches <strong>${fmt(diff)} per year</strong> — based solely on how the credit is classified.`;
+    }
+  } else {
+    nota = `The difference between the three options is <strong>${fmt(diff)} per year</strong> for your forest — without changing anything on your land. Select a form above to see your estimated income.`;
+  }
+  document.getElementById('res-nota').innerHTML = nota;
+}
+
+calcular();
+</script>
+</body>
+</html>
